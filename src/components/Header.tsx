@@ -2,6 +2,7 @@
 import React from 'react';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import tiveoLogo from '@/assets/tiveo-logo.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,8 +13,7 @@ const Header = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <h1 className="text-2xl font-bold text-blue-600">TIVEO</h1>
-            <p className="text-xs text-gray-500 -mt-1">Tecnologia</p>
+            <img src={tiveoLogo} alt="TIVEO Tecnologia" className="h-10" />
           </div>
 
           {/* Desktop Navigation */}

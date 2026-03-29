@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-const Header = () => {
+const Header = ({ onContactClick }: { onContactClick?: () => void }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHelpdeskOpen, setIsHelpdeskOpen] = useState(false);
 
@@ -41,12 +41,12 @@ const Header = () => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}>Contato</button>
+            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={onContactClick}>Contato</button>
           </nav>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors" onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}>
+            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors" onClick={onContactClick}>
               Fale Conosco
             </button>
           </div>
@@ -84,12 +84,12 @@ const Header = () => {
                   <a href="/nova-conta" className="block px-3 py-2 text-gray-600 hover:text-blue-600">Cadastre-se</a>
                 </div>
               )}
-              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => document.querySelector('#calltoaction')?.scrollIntoView({ behavior: 'smooth' })}>
+              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => { onContactClick?.(); setIsMenuOpen(false); }}>
                 Contato
               </button>
-              <a href='#calltoaction' className="w-full text-left bg-blue-600 text-white px-3 py-2 rounded-lg mt-2" onClick={() => document.querySelector('#calltoaction')?.scrollIntoView({ behavior: 'smooth' })}>
+              <button className="w-full text-left bg-blue-600 text-white px-3 py-2 rounded-lg mt-2" onClick={() => { onContactClick?.(); setIsMenuOpen(false); }}>
                 Fale Conosco
-              </a>
+              </button>
             </div>
           </div>
         )}

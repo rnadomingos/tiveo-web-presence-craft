@@ -41,7 +41,7 @@ const Header = ({ onContactClick }: { onContactClick?: () => void }) => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={onContactClick}>Contato</button>
+            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}>Contato</button>
           </nav>
 
           {/* CTA Button */}
@@ -84,7 +84,7 @@ const Header = ({ onContactClick }: { onContactClick?: () => void }) => {
                   <a href="/nova-conta" className="block px-3 py-2 text-gray-600 hover:text-blue-600">Cadastre-se</a>
                 </div>
               )}
-              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => { onContactClick?.(); setIsMenuOpen(false); }}>
+              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}>
                 Contato
               </button>
               <button className="w-full text-left bg-blue-600 text-white px-3 py-2 rounded-lg mt-2" onClick={() => { onContactClick?.(); setIsMenuOpen(false); }}>

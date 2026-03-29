@@ -38,8 +38,7 @@ const About = () => {
           {/* Image */}
           <div className="relative">
             <img
-              src="src/assets/sup_it.png"
-              //src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&h=600"
+              src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&h=600"
               alt="Equipe TIVEO"
               className="rounded-2xl shadow-xl"
             />

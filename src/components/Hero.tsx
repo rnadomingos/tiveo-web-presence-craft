@@ -12,7 +12,7 @@ const Hero = () => {
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                Conectando a tecnologia com
+                Conectando tecnologia com
                 <span className="text-blue-600 block">eficiência</span>
               </h1>
               <p className="text-xl text-gray-600 leading-relaxed">

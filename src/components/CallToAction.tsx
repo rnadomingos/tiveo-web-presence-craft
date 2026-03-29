@@ -1,7 +1,7 @@
 
 import React from 'react';
 
-const CallToAction = () => {
+const CallToAction = ({ onContactClick }: { onContactClick?: () => void }) => {
   
   return (
     <section id="calltoaction" className="py-10 bg-white">
@@ -13,7 +13,7 @@ const CallToAction = () => {
           <p className="text-xl mb-8 opacity-90">
             Entre em contato conosco e descubra como podemos ajudar sua empresa a alcançar o próximo nível.
           </p>
-          <button className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          <button className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors" onClick={onContactClick}>
             Solicitar Orçamento
           </button>
         </div>

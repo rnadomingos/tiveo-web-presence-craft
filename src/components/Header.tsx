@@ -3,9 +3,16 @@ import React from 'react';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import tiveoLogo from '@/assets/tiveo-logo.png';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isHelpdeskOpen, setIsHelpdeskOpen] = useState(false);
 
   return (
     <header className="bg-white shadow-sm fixed w-full top-0 z-50">
@@ -18,15 +25,28 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <a href="#inicio" className="text-gray-700 hover:text-blue-600 transition-colors">Início</a>
-            <a href="#sobre" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</a>
-            <a href="#servicos" className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</a>
-            <a href="#contato" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</a>
+            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={() => document.querySelector('#inicio')?.scrollIntoView({ behavior: 'smooth' })}>Início</button>
+            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={() => document.querySelector('#sobre')?.scrollIntoView({ behavior: 'smooth' })}>Sobre</button>
+            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={() => document.querySelector('#servicos')?.scrollIntoView({ behavior: 'smooth' })}>Serviços</button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="text-gray-700 hover:text-blue-600 transition-colors">Helpdesk</button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <a href="http://tiveo.tomticket.com/">Chamados</a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href="/nova-conta">Cadastre-se</  a>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <button className="text-gray-700 hover:text-blue-600 transition-colors" onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}>Contato</button>
           </nav>
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+            <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors" onClick={() => document.querySelector('#contato')?.scrollIntoView({ behavior: 'smooth' })}>
               Fale Conosco
             </button>
           </div>
@@ -46,13 +66,30 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
-              <a href="#inicio" className="block px-3 py-2 text-gray-700 hover:text-blue-600">Início</a>
-              <a href="#sobre" className="block px-3 py-2 text-gray-700 hover:text-blue-600">Sobre</a>
-              <a href="#servicos" className="block px-3 py-2 text-gray-700 hover:text-blue-600">Serviços</a>
-              <a href="#contato" className="block px-3 py-2 text-gray-700 hover:text-blue-600">Contato</a>
-              <button className="w-full text-left bg-blue-600 text-white px-3 py-2 rounded-lg mt-2">
-                Fale Conosco
+              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => document.querySelector('#inicio')?.scrollIntoView({ behavior: 'smooth' })}>
+                Início
               </button>
+              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => document.querySelector('#sobre')?.scrollIntoView({ behavior: 'smooth' })}>
+                Sobre
+              </button>
+              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => document.querySelector('#servicos')?.scrollIntoView({ behavior: 'smooth' })}>
+                Serviços
+              </button>
+              <button onClick={() => setIsHelpdeskOpen(!isHelpdeskOpen)} className="block px-3 py-2 text-gray-700 hover:text-blue-600 text-left">
+                Helpdesk
+              </button>
+              {isHelpdeskOpen && (
+                <div className="pl-6">
+                  <a href="http://tiveo.tomticket.com/" className="block px-3 py-2 text-gray-600 hover:text-blue-600">Acessar Helpdesk</a>
+                  <a href="/nova-conta" className="block px-3 py-2 text-gray-600 hover:text-blue-600">Cadastre-se</a>
+                </div>
+              )}
+              <button className="block px-3 py-2 text-gray-700 hover:text-blue-600" onClick={() => document.querySelector('#calltoaction')?.scrollIntoView({ behavior: 'smooth' })}>
+                Contato
+              </button>
+              <a href='#calltoaction' className="w-full text-left bg-blue-600 text-white px-3 py-2 rounded-lg mt-2" onClick={() => document.querySelector('#calltoaction')?.scrollIntoView({ behavior: 'smooth' })}>
+                Fale Conosco
+              </a>
             </div>
           </div>
         )}

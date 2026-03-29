@@ -1,41 +1,79 @@
 
 import React from 'react';
-import { Lightbulb, Users, Award, Clock } from 'lucide-react';
+import { Users, Award, Clock, Rocket } from 'lucide-react';
+import { Target, Eye, Heart } from 'lucide-react';
 
 const Values = () => {
   const differentials = [
     {
-      icon: Lightbulb,
-      title: "Inovação Constante",
-      description: "Sempre em busca das tecnologias mais avançadas e metodologias ágeis para entregar o melhor resultado."
+      icon: Users,
+      title: "Atendimento Personalizado",
+      description: "Cada projeto é único, por isso entregamos serviços adaptados às necessidades específicas do seu negócio."
     },
     {
-      icon: Users,
-      title: "Foco no Cliente",
-      description: "Cada projeto é único e desenvolvido sob medida para atender às necessidades específicas de cada cliente."
+      icon: Rocket,
+      title: "Equipe Especializada",
+      description: "Profissionais experientes que garantem suporte técnico e estratégico de alto nível."
     },
     {
       icon: Award,
-      title: "Qualidade Garantida",
+      title: "Flexibilidade Garantida",
       description: "Rigorosos processos de qualidade e testes asseguram a excelência em todas as entregas."
     },
     {
       icon: Clock,
-      title: "Agilidade na Entrega",
-      description: "Metodologias ágeis e equipe experiente garantem prazos cumpridos sem comprometer a qualidade."
+      title: "Foco em resultados",
+      description: "Priorizamos soluções que aumentem a produtividade e reduzam custos, fortalecendo o crescimento da empresa."
     }
   ];
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="valores" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Nossos Diferenciais</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Por que escolher a TIVEO Tecnologia</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            O que nos torna únicos no mercado de tecnologia e por que 
-            grandes empresas confiam em nossas soluções.
+            Oferecemos expertise e dedicação para entregar soluções que realmente impactam o desempenho da sua empresa, 
+            com eficiência e qualidade.
           </p>
+        </div>
+        {/* Mission, Vision, Values */}
+        <div className="grid md:grid-cols-3 gap-6 mb-10">
+          <div className="text-center p-8 bg-blue-50 rounded-2xl">
+            <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Target className="h-8 w-8 text-white" />
+            </div>
+            <h4 className="text-2xl font-bold text-gray-900 mb-4">Missão</h4>
+            <p className="text-gray-600">
+              Proporcionar soluções de TI sob medida que impulsionem o crescimento 
+              e a eficiência de pequenas e médias empresas, 
+              sempre com flexibilidade e atendimento de excelência.
+            </p>
+          </div>
+
+          <div className="text-center p-8 bg-indigo-50 rounded-2xl">
+            <div className="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Eye className="h-8 w-8 text-white" />
+            </div>
+            <h4 className="text-2xl font-bold text-gray-900 mb-4">Visão</h4>
+            <p className="text-gray-600">
+              Ser referência em inovação tecnológica, reconhecida pela 
+              excelência e impacto transformador de nossas soluções e serviços.
+            </p>
+          </div>
+
+          <div className="text-center p-8 bg-purple-50 rounded-2xl">
+            <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Heart className="h-8 w-8 text-white" />
+            </div>
+            <h4 className="text-2xl font-bold text-gray-900 mb-4">Valores</h4>
+            <p className="text-gray-600">
+              Ser referência em serviços de TI personalizados, 
+              reconhecidos pela capacidade de transformar tecnologia em ferramenta 
+              fundamental para o sucesso do cliente.
+            </p>
+          </div>
         </div>
 
         {/* Differentials Grid */}
@@ -50,9 +88,18 @@ const Values = () => {
             </div>
           ))}
         </div>
-
+        {/* CTA Section */}
+        {/* <div className="mt-16 text-center bg-blue-600 rounded-3xl p-12 text-white">
+          <h3 className="text-3xl font-bold mb-4">Pronto para Transformar seu Negócio?</h3>
+          <p className="text-xl mb-8 opacity-90">
+            Entre em contato conosco e descubra como podemos ajudar sua empresa a alcançar o próximo nível.
+          </p>
+          <button className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+            Solicitar Orçamento
+          </button>
+        </div> */}
         {/* Process Section */}
-        <div className="bg-gray-50 rounded-3xl p-12">
+        {/* <div className="bg-gray-50 rounded-3xl p-12">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-gray-900 mb-4">Nosso Processo</h3>
             <p className="text-xl text-gray-600">
@@ -76,7 +123,7 @@ const Values = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

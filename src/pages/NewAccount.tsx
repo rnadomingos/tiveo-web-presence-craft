@@ -14,7 +14,9 @@ import {
 } from '@/components/ui/select';
 import { toast } from 'sonner';
 
-const API_TOKEN = '459b5f3aca284019e4ee3cf9d48bd9f2';
+//  const API_TOKEN = '459b5f3aca284019e4ee3cf9d48bd9f2';
+
+const API_BASE_URL = 'https://zabbix.tiveo.com.br/tomticket/api-proxy.php';
 
 interface Organization {
   id_organizacao: string;
@@ -40,7 +42,7 @@ const NewAccount = () => {
       setLoading(true);
       try {
         const res = await fetch(
-          `https://api.tomticket.com/organizacoes/${API_TOKEN}/1`
+          `${API_BASE_URL}?action=organizacoes`
         );
         const json = await res.json();
         if (json.data) {
@@ -87,35 +89,69 @@ const NewAccount = () => {
       return;
     }
 
+    const org = JSON.parse(form.id_organizacao);
+
+    const sigla = org.nome
+      .split(" ")
+      .filter(p => p.length > 0)
+      .map(p => p.length <= 2 ? p.toUpperCase() : p[0].toUpperCase())
+      .join("");
+
     setSubmitting(true);
     try {
       const res = await fetch(
-        `https://api.tomticket.com/criar_cliente/${API_TOKEN}`,
+        `${API_BASE_URL}?action=criar_cliente`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            identificador: `${sigla}${form.cpf}`,
             nome: form.nome,
-            cpf: form.cpf,
             telefone: form.telefone,
             email: form.email,
-            id_organizacao: form.id_organizacao,
-            identificador: '1',
+            id_organizacao: org.id_organizacao
           }),
         }
       );
 
       const data = await res.json();
 
-      if (res.ok) {
-        toast.success('Conta criada com sucesso!');
+      if (data.erro == false) {
+        toast.success("Sucesso!", {
+          description: "Conta criada!",
+          duration: 5000, // Optional: set duration in milliseconds (default is 4000ms)
+        });
+        
         setForm({ nome: '', cpf: '', telefone: '', email: '', id_organizacao: '' });
+        
+        const url_recuperacao = `${API_BASE_URL}?action=recuperar_senha`;
+
+        const res2 = await fetch(
+          url_recuperacao, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+              email: form.email
+          })
+        });
+
+        const data_recupera_senha = await res2.json()
+        
+        if (data_recupera_senha.statusCode == 200) {
+          toast.info("E-mail enviado!", {
+            description: "Acesse seu e-mail para troca a senha de acesso.",
+            duration: 5000, // Optional: set duration in milliseconds (default is 4000ms)
+          });
+
+        } else {
+          toast.warning(`Erro ao criar conta. ${data?.mensagem}`);
+        }
       } else {
-        toast.error(data?.message || 'Erro ao criar conta.');
+        toast.error(`Erro ao criar conta. ${data?.mensagem}`);
       }
     } catch (error) {
       console.error('Erro ao criar conta:', error);
-      toast.error('Erro ao criar conta. Tente novamente.');
+      toast.error(error);
     } finally {
       setSubmitting(false);
     }
@@ -212,7 +248,8 @@ const NewAccount = () => {
                   {organizations.map((org) => (
                     <SelectItem
                       key={org.id_organizacao}
-                      value={org.id_organizacao}
+                      //value={org.id_organizacao}
+                      value={JSON.stringify(org)}
                     >
                       {org.nome}
                     </SelectItem>

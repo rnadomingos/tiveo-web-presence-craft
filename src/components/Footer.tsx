@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Mail, Phone, MapPin, Linkedin, Github, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Github, Twitter, Instagram } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -14,21 +14,21 @@ const Footer = () => {
               <p className="text-gray-300">Tecnologia</p>
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed max-w-md">
-              Transformando ideias em soluções tecnológicas inovadoras. 
-              Há mais de uma década desenvolvendo o futuro digital das empresas brasileiras.
+              Seu parceiro em TI sob medida para pequenas e médias empresas, 
+              reforçando produtividade e reduzindo custos.
             </p>
             
             {/* Social Links */}
             <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
+              <a href="https://www.linkedin.com/company/tiveotecnologia" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
-                <Github className="h-5 w-5" />
+              <a href="https://www.instagram.com/tiveotecnologia" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
+                <Instagram className="h-5 w-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
+              {/* <a href="#" className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
                 <Twitter className="h-5 w-5" />
-              </a>
+              </a> */}
             </div>
           </div>
 
@@ -36,12 +36,13 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-6">Links Rápidos</h4>
             <ul className="space-y-3">
-              <li><a href="#inicio" className="text-gray-300 hover:text-white transition-colors">Início</a></li>
-              <li><a href="#sobre" className="text-gray-300 hover:text-white transition-colors">Sobre Nós</a></li>
-              <li><a href="#servicos" className="text-gray-300 hover:text-white transition-colors">Serviços</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Portfólio</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Blog</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Carreiras</a></li>
+              <li><button className="text-gray-300 hover:text-white transition-colors" onClick={() => document.querySelector('#inicio')?.scrollIntoView({ behavior: 'smooth' })}>Início</button></li>
+              <li><button className="text-gray-300 hover:text-white transition-colors" onClick={() => document.querySelector('#sobre')?.scrollIntoView({ behavior: 'smooth' })}>Sobre Nós</button></li>
+              <li><button className="text-gray-300 hover:text-white transition-colors" onClick={() => document.querySelector('#servicos')?.scrollIntoView({ behavior: 'smooth' })}>Serviços</button></li>
+              <li><button className="text-gray-300 hover:text-white transition-colors" onClick={() => document.querySelector('#valores')?.scrollIntoView({ behavior: 'smooth' })}>Por que Escolher a TIVEO</button></li>
+              {/* <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Portfólio</a></li>
+              <li><a href="#" className="text-gray-300 hover:text-white transition-colors">Blog</a></li> */}
+              <li><a href="https://tiveotecnologialtda.pandape.infojobs.com.br" className="text-gray-300 hover:text-white transition-colors">Carreiras</a></li>
             </ul>
           </div>
 
@@ -52,21 +53,21 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <Mail className="h-5 w-5 text-blue-400 mt-1" />
                 <div>
-                  <p className="text-gray-300">contato@tiveo.com.br</p>
-                  <p className="text-gray-300">comercial@tiveo.com.br</p>
+                  <p className="text-gray-300"><a href="mailto:contato@tiveo.com.br" className="hover:text-white">contato@tiveo.com.br</a></p>
+                  <p className="text-gray-300"><a href="mailto:comercial@tiveo.com.br" className="hover:text-white">comercial@tiveo.com.br</a></p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-3">
                 <Phone className="h-5 w-5 text-blue-400 mt-1" />
                 <div>
-                  <p className="text-gray-300">+55 (11) 9999-9999</p>
-                  <p className="text-gray-300">+55 (11) 8888-8888</p>
+                  <p className="text-gray-300"><a href="tel:+11998004000" className="hover:text-white">+55 (11) 99800-4000</a></p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-3">
-                <MapPin className="h-5 w-5 text-blue-400 mt-1" />
+                <a href='https://maps.app.goo.gl/PmgMVYUu3E9pTnYz9'>
+                <MapPin className="h-5 w-5 text-blue-400 mt-1" /></a>
                 <div>
                   <p className="text-gray-300">São Paulo, SP</p>
                   <p className="text-gray-300">Brasil</p>

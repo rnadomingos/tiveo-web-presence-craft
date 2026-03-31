@@ -44,7 +44,7 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/contato-proxy.php', {
+      const response = await fetch('https://zabbix.tiveo.com.br/tomticket/contato-proxy.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
